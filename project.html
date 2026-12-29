@@ -3,10 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="page_title">Project Details | Ibrahem Osama Hassan</title>
-  
+  <title>Project Details | Ibrahem Osama Hassan</title>
+  <meta name="description" content="Case study by Ibrahem Osama Hassan, Software Engineer: the problem, technical decisions, features and screenshots.">
+  <meta name="theme-color" content="#07090D">
+  <meta property="og:title" content="Project case study | Ibrahem Osama Hassan">
+  <meta property="og:description" content="The problem, technical decisions, features and screenshots.">
+  <meta property="og:image" content="https://gebaby-rgb.github.io/assets/images/og.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/images/profile.jpg">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -65,6 +75,7 @@
     }
     
     /* Screenshot Gallery & Slider */
+    .project-detail-grid > * { min-width: 0; }
     .gallery-container {
       display: flex;
       flex-direction: column;
@@ -118,6 +129,48 @@
       object-fit: cover;
     }
     
+    .main-image-btn { width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
+    .zoom-hint, .gal-count {
+      position: absolute; bottom: 0.7rem; padding: 0.3rem 0.65rem; border-radius: 999px;
+      background: rgba(7, 9, 13, 0.78); border: 1px solid var(--border-strong); color: #fff; font-size: 0.78rem;
+    }
+    .zoom-hint { inset-inline-end: 0.7rem; }
+    [dir="rtl"] span.gal-count { left: auto; right: 0.7rem; }
+    .gal-count { left: 0.7rem; font-family: var(--font-mono); }
+    .gal-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      background: rgba(7, 9, 13, 0.78); border: 1px solid var(--border-strong); color: #fff;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .gal-nav:hover { background: var(--accent); color: #04110F; }
+    .gal-nav.prev { inset-inline-start: 0.7rem; }
+    .gal-nav.next { inset-inline-end: 0.7rem; }
+    [dir="rtl"] .gal-nav i { transform: scaleX(-1); display: inline-block; }
+    .gallery-container.single .gal-nav, .gallery-container.single .gal-count, .gallery-container.single .thumbnails-container { display: none; }
+
+    .lightbox { position: fixed; inset: 0; margin: auto; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: rgba(4, 6, 9, 0.96); overflow: hidden; }
+    .lightbox img { width: 100%; height: 100%; object-fit: contain; padding: 3.5rem 1rem; }
+    .lb-close { position: absolute; top: 0.8rem; inset-inline-end: 0.8rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(7, 9, 13, 0.78); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 2; }
+
+    .case-study { display: grid; gap: 1rem; }
+    .case-block { padding: 1.4rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    .case-block h2 { font-size: 1.15rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; }
+    .case-block h2 i { color: var(--accent); }
+    .case-block.results { border-color: rgba(242, 184, 75, 0.35); background: var(--amber-glow); }
+    .case-block.results h2 i { color: var(--accent-secondary); }
+    .case-block p { color: var(--text-secondary); }
+
+    .sidebar-actions { display: grid; gap: 0.6rem; margin-top: 1.8rem; }
+    .project-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; }
+    .pager-link { padding: 1.2rem 1.4rem; }
+    .pager-link:hover { border-color: var(--border-hover); }
+    .pager-link small { display: block; color: var(--accent); margin-bottom: 0.3rem; }
+    .pager-link.next { text-align: end; }
+    .not-found { text-align: center; padding-top: 4rem; }
+    .not-found p { color: var(--text-secondary); margin-bottom: 1.6rem; }
+    [hidden] { display: none !important; }
+
     /* Project Specs/Details */
     .project-info-section {
       margin-top: 2.5rem;
@@ -142,7 +195,6 @@
       color: var(--text-secondary);
       font-size: 1.1rem;
       line-height: 1.7;
-      text-align: justify;
       margin-bottom: 2rem;
     }
     
@@ -223,8 +275,10 @@
     
     @media (max-width: 768px) {
       .project-detail-title {
-        font-size: 2.25rem;
+        font-size: 1.8rem;
       }
+      .meta-sidebar-card { position: static; }
+      .project-pager { grid-template-columns: 1fr; }
       .project-detail-body {
         padding-top: 6rem;
       }
@@ -251,7 +305,7 @@
 
   <!-- Project Details Content -->
   <main class="project-detail-body">
-    <div class="container">
+    <div class="container" id="project-view">
       
       <!-- Back Button -->
       <div class="back-btn-wrapper">
@@ -271,7 +325,13 @@
           <!-- Carousel Display -->
           <div class="gallery-container">
             <div class="main-image-wrapper">
-              <img src="" alt="Project Screenshot" class="main-image" id="main-screenshot">
+              <button type="button" class="main-image-btn" id="open-lightbox">
+                <img alt="" class="main-image" id="main-screenshot">
+                <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+              </button>
+              <button type="button" class="gal-nav prev" data-step="-1"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="gal-nav next" data-step="1"><i class="fa-solid fa-chevron-right"></i></button>
+              <span class="gal-count" id="gallery-count" dir="ltr"></span>
             </div>
             <div class="thumbnails-container" id="thumbnails-wrapper">
               <!-- Dynamically populated thumbnails -->
@@ -288,6 +348,9 @@
             </p>
           </div>
           
+          <!-- Case study: problem, decisions, results -->
+          <div class="case-study" id="case-study"></div>
+
           <!-- Key Features -->
           <div class="project-info-section">
             <h2 class="info-section-title">
@@ -333,13 +396,34 @@
                 <span class="meta-value" style="color: var(--accent-secondary);" id="project-status">Completed</span>
               </div>
             </div>
+            <div class="sidebar-actions">
+              <a class="btn btn-primary" id="project-live" target="_blank" rel="noopener" hidden><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="btn_live">Visit live site</span></a>
+              <a class="btn btn-outline" id="project-ask" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="btn_ask">Ask about this project</span></a>
+            </div>
           </div>
         </div>
         
       </div>
-      
+
+      <!-- Previous / next project -->
+      <nav class="project-pager" id="project-pager"></nav>
+    </div>
+
+    <!-- Unknown project id -->
+    <div class="container not-found" id="not-found" hidden>
+      <h1 class="project-detail-title" data-i18n="nf_title">Project not found</h1>
+      <p data-i18n="nf_text">This link does not match any project.</p>
+      <a href="index.html#projects" class="btn btn-primary" data-i18n="nf_btn">See all projects</a>
     </div>
   </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <img alt="" id="lightbox-img">
+    <button type="button" class="lb-close"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="gal-nav prev" data-step="-1"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" class="gal-nav next" data-step="1"><i class="fa-solid fa-chevron-right"></i></button>
+    <span class="gal-count" id="lightbox-count" dir="ltr"></span>
+  </dialog>
 
   <!-- Footer -->
   <footer>
@@ -365,6 +449,63 @@
   <script>
     // Bilingual Database of Projects
     const projectsData = {
+      "caffe-accounting": {
+        en: {
+          title: "Caffe Accounting — Offline Café ERP, POS & Double-Entry Accounting",
+          description: "A fully offline Windows system that runs a café from the first order to the closed financial year. Every sale, purchase, shift and payroll run posts through one double-entry ledger in Rust, so the dashboard, the cash drawer and the balance sheet always agree. The database is encrypted, seven roles each land on their own screen, and the whole interface is Arabic RTL.",
+          client: "Cafés and coffee shops (single-device product)",
+          purpose: "Give a café owner one program for orders, stock, staff and real accounting, without internet, a subscription or an accountant's spreadsheet.",
+          problem: "Café programs usually sell well but account poorly: sales sit in one place, stock in another, and the owner cannot explain why the drawer, the profit and the stock value disagree. Many also stop when the internet does, and leave voids, discounts and free orders untracked.",
+          challenges: "One posting function for every financial operation, integer money, and database triggers that forbid editing a posted entry: corrections are linked reversing documents. The domain logic is a separate Rust crate that never imports Tauri, so it is tested directly. The engine re-prices each order and checks permissions itself instead of trusting the interface. Storage uses SQLCipher encryption with Argon2 password hashing, and updates and device licences are signed with Ed25519 and delivered by USB for machines that never go online.",
+          results: "Version 1.0.0 is built, with 197 Rust tests and 39 automatic money-integrity rules. In a load test on a database of 500,000 invoices, the slowest sale took 18 ms and the owner's daily summary about 0.16 seconds.",
+          features: [
+            "Touch and keyboard POS: dine-in, takeaway and delivery orders, halls and tables, move / merge / split, multiple payment methods",
+            "Shifts with a blind cash count, shortage and surplus handling, and X / Z reports",
+            "Recipes that deduct ingredients on every sale, moving-average cost, margin per item, waste and stocktakes",
+            "Suppliers, purchases, customer credit, account statements and aging",
+            "Attendance, advances, payroll, tips and commission, plus a self-service page for each employee",
+            "Income statement, balance sheet, cash flow, trial balance, tax report, and month / year closing",
+            "Cheques, loans, prepaid expenses, bank matching, cash forecast and profit per department",
+            "Seven roles with editable permissions, manager approval on the spot, and an audit log that cannot be edited",
+            "Automatic verified backups, training mode, global search and full Excel export"
+          ],
+          status: "v1.0.0 complete — final pre-launch checks"
+        },
+        ar: {
+          title: "Caffe Accounting — نظام كافيه متكامل: نقطة بيع ومخزون ومحاسبة بدون إنترنت",
+          description: "نظام Windows يعمل بالكامل بدون إنترنت ويدير الكافيه من أول طلب حتى إقفال السنة المالية. كل بيع وشراء ووردية ومرتب يمر من محرك قيود مزدوجة واحد مكتوب بـ Rust، فتتطابق لوحة المتابعة ودرج الكاشير والمركز المالي دائمًا. قاعدة البيانات مشفّرة، ولكل دور من الأدوار السبعة شاشته، والواجهة كلها عربية.",
+          client: "الكافيهات والمقاهي (منتج يعمل على جهاز واحد)",
+          purpose: "برنامج واحد لصاحب الكافيه يجمع الطلبات والمخزون والموظفين ومحاسبة حقيقية، بدون إنترنت ولا اشتراك ولا جداول Excel.",
+          problem: "برامج الكافيهات عادةً تبيع جيدًا وتحاسب بشكل ضعيف: المبيعات في مكان والمخزون في مكان، وصاحب المكان لا يعرف لماذا يختلف الدرج عن الربح عن قيمة المخزون. وكثير منها يتوقف بانقطاع الإنترنت، ولا يتابع الإلغاءات والخصومات والضيافة.",
+          challenges: "دالة ترحيل واحدة لكل عملية مالية، ومبالغ بأعداد صحيحة، وTriggers في قاعدة البيانات تمنع تعديل أي قيد مُرحّل؛ فالتصحيح بمستند عكسي مرتبط بالأصل. منطق العمل في حزمة Rust منفصلة لا تعرف Tauri، فتُختبر مباشرة. المحرك يعيد تسعير الطلب ويفحص الصلاحية بنفسه ولا يثق في الواجهة. التخزين مشفّر بـ SQLCipher وكلمات المرور بـ Argon2، والتحديثات وتراخيص الأجهزة موقّعة بـ Ed25519 وتصل بفلاشة لأجهزة لا تتصل بالإنترنت.",
+          results: "الإصدار 1.0.0 مكتمل البناء، ومعه 197 اختبار Rust و39 قاعدة آلية لفحص سلامة الأموال. في اختبار حمل على قاعدة بها 500 ألف فاتورة، أبطأ عملية بيع أخذت 18 مللي ثانية، وملخص اليوم للمالك نحو 0.16 ثانية.",
+          features: [
+            "نقطة بيع باللمس ولوحة المفاتيح: صالة وتيك أواي ودليفري، وترابيزات، ونقل ودمج وتقسيم الطلبات، والدفع بأكثر من طريقة",
+            "ورديات بعدّ أعمى للدرج، ومعالجة العجز والزيادة، وتقارير X وZ",
+            "وصفات تخصم الخامات مع كل بيع، وتكلفة بالمتوسط المتحرك، وهامش لكل صنف، وهالك وجرد",
+            "موردون ومشتريات، وبيع آجل للعملاء، وكشوف حساب وأعمار ديون",
+            "حضور وسلف ومرتبات وتيبس وعمولات، وصفحة خاصة لكل موظف",
+            "قائمة الدخل والمركز المالي والتدفقات وميزان المراجعة وتقرير الضريبة، وإقفال الشهر والسنة",
+            "شيكات وقروض ومصروفات مقدمة ومطابقة البنك وتوقع النقدية وربح كل قسم",
+            "سبعة أدوار بصلاحيات قابلة للتعديل، وموافقة المدير في مكان العملية، وسجل رقابة لا يُعدّل",
+            "نسخ احتياطي تلقائي مع التحقق منه، ووضع تدريب، وبحث شامل، وتصدير كل البيانات Excel"
+          ],
+          status: "الإصدار 1.0.0 مكتمل — في الفحوص الأخيرة قبل الإطلاق"
+        },
+        tech: ["Rust", "Tauri v2", "SQLite + SQLCipher", "React 18", "TypeScript", "Tailwind CSS", "Argon2", "Ed25519", "Vitest"],
+        images: [
+          "assets/images/caffe/0.jpg",
+          "assets/images/caffe/1.jpg",
+          "assets/images/caffe/2.jpg",
+          "assets/images/caffe/3.jpg",
+          "assets/images/caffe/4.jpg",
+          "assets/images/caffe/5.jpg",
+          "assets/images/caffe/6.jpg",
+          "assets/images/caffe/7.jpg",
+          "assets/images/caffe/8.jpg",
+          "assets/images/caffe/9.jpg"
+        ]
+      },
       oxygen: {
         en: {
           title: "Oxygen Business Portal",
@@ -1228,6 +1369,15 @@
     // Generic Translations for Project Details Page
     const pageTranslations = {
       en: {
+        btn_live: "Visit live site",
+        btn_ask: "Ask about this project",
+        ask_msg: "Hello Ibrahem, I saw this project in your portfolio and would like to know more: ",
+        shot: "screenshot",
+        prev_image: "Previous image", next_image: "Next image", zoom: "View full size", close: "Close",
+        prev_project: "Previous project", next_project: "Next project", pager: "More projects",
+        nf_title: "Project not found",
+        nf_text: "This link does not match any project.",
+        nf_btn: "See all projects",
         page_title: "Project Details | Ibrahem Osama Hassan",
         back_to_home: "Back to Projects",
         section_description: "Project Overview",
@@ -1239,10 +1389,19 @@
         label_status: "Status",
         label_problem: "The Problem Solved",
         label_challenges: "Key Technical Decisions",
-        label_results: "Measurable Result",
+        label_results: "Results",
         footer_copy: "Software Engineer. All rights reserved."
       },
       ar: {
+        btn_live: "زيارة الموقع",
+        btn_ask: "اسأل عن هذا المشروع",
+        ask_msg: "مرحبًا إبراهيم، شاهدت هذا المشروع في البورتفوليو وأريد معرفة المزيد: ",
+        shot: "لقطة شاشة",
+        prev_image: "الصورة السابقة", next_image: "الصورة التالية", zoom: "عرض بالحجم الكامل", close: "إغلاق",
+        prev_project: "المشروع السابق", next_project: "المشروع التالي", pager: "مشاريع أخرى",
+        nf_title: "المشروع غير موجود",
+        nf_text: "هذا الرابط لا يطابق أي مشروع.",
+        nf_btn: "عرض كل المشاريع",
         page_title: "تفاصيل المشروع | إبراهيم أسامة حسن",
         back_to_home: "العودة للمشاريع",
         section_description: "نبذة عن المشروع",
@@ -1252,137 +1411,149 @@
         label_client: "معمول لصالح",
         label_purpose: "الهدف والوظيفة",
         label_status: "الحالة الحالية",
-        label_problem: "المشكلة والهدف",
+        label_problem: "المشكلة",
         label_challenges: "القرارات البرمجية والتحديات",
-        label_results: "النتائج والقياسات الملموسة",
-        footer_copy: "جميع الحقوق محفوظة. تم التطوير لصالح العملاء."
+        label_results: "النتائج",
+        footer_copy: "جميع الحقوق محفوظة. مهندس برمجيات."
       }
     };
 
+    // Projects whose results section is not shown yet.
+    const hiddenResults = ["oxygen", "gbb", "jacket", "jacket-v1", "printing", "vodafone", "mastoor", "gebaby-platform"];
+
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Language Toggle Mechanism
-      let currentLang = localStorage.getItem('portfolio_lang') || 'en';
-      const langSwitcher = document.querySelector('.lang-switcher');
-      const langText = document.querySelector('.lang-switcher span');
-      
-      // Get URL params to load project
-      const urlParams = new URLSearchParams(window.location.search);
-      const projectId = urlParams.get('id') || 'oxygen'; 
-      const project = projectsData[projectId];
+      const $ = (id) => document.getElementById(id);
+      let currentLang = 'en';
+      try { currentLang = localStorage.getItem('portfolio_lang') || 'en'; } catch (e) {}
+
+      const projectId = new URLSearchParams(window.location.search).get('id');
+      const project = Object.hasOwn(projectsData, projectId) ? projectsData[projectId] : null;
+      const images = project ? project.images : [];
+      let current = 0;
+
+      // tools/build-images.py makes a small copy of every screenshot; use the original if one is missing.
+      const setImage = (img, src, size) => {
+        img.onerror = () => { img.onerror = null; img.src = encodeURI(src); };
+        img.src = encodeURI(src.endsWith('.svg') ? src : src.replace('assets/images/', `assets/images/web/${size}/`) + '.webp');
+      };
+
+      const lightbox = $('lightbox');
+      const showImage = (index) => {
+        const t = pageTranslations[currentLang];
+        current = (index + images.length) % images.length;
+        const alt = `${project[currentLang].title} — ${t.shot} ${current + 1}`;
+        [$('main-screenshot'), $('lightbox-img')].forEach((img) => { img.alt = alt; });
+        setImage($('main-screenshot'), images[current], 'full');
+        if (lightbox.open) setImage($('lightbox-img'), images[current], 'full');
+        $('gallery-count').textContent = $('lightbox-count').textContent = `${current + 1} / ${images.length}`;
+        document.querySelectorAll('.thumbnail-btn').forEach((b, i) => {
+          b.classList.toggle('active', i === current);
+          b.setAttribute('aria-current', String(i === current));
+          if (i === current) b.parentElement.scrollTo({ left: b.offsetLeft - b.parentElement.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' });
+        });
+      };
+
+      const renderPager = () => {
+        // Same order as the cards on the home page.
+        const ids = ['caffe-accounting', 'smart-irrigation', 'elhamd-store', 'osama-group-site', 'aa-vision', 'gebaby-v2', 'mastoor', 'aura-academy', 'agency-erp', 'gebaby-platform', 'novera-clean', 'exam-platform', 'vodafone', 'printing', 'jacket', 'gbb', 'jacket-v1', 'oxygen'];
+        const at = ids.indexOf(projectId);
+        const t = pageTranslations[currentLang];
+        $('project-pager').setAttribute('aria-label', t.pager);
+        $('project-pager').innerHTML = [[-1, 'prev'], [1, 'next']].map(([step, side]) => {
+          const id = ids[(at + step + ids.length) % ids.length];
+          return `<a class="glass-card pager-link ${side}" href="project.html?id=${id}"><small>${t[side + '_project']}</small><strong>${projectsData[id][currentLang].title}</strong></a>`;
+        }).join('');
+      };
 
       const setLanguage = (lang) => {
         currentLang = lang;
-        localStorage.setItem('portfolio_lang', lang);
-        
-        // Set document attributes
+        try { localStorage.setItem('portfolio_lang', lang); } catch (e) {}
+        const t = pageTranslations[lang];
+
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-        // Update lang switcher display text
-        if (langSwitcher && langText) {
-          langText.textContent = lang === 'en' ? 'العربية' : 'English';
-        }
-
-        // Apply page translations
-        document.querySelectorAll('[data-i18n]').forEach(el => {
+        document.querySelector('.lang-switcher span').textContent = lang === 'en' ? 'العربية' : 'English';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
-          if (pageTranslations[lang] && pageTranslations[lang][key]) {
-            el.textContent = pageTranslations[lang][key];
-          }
+          if (t[key]) el.textContent = t[key];
         });
 
-        // Load project data
-        if (project) {
-          const data = project[lang];
-          
-          // Set Title
-          document.getElementById('project-title').textContent = data.title;
-          document.title = `${data.title} | ${lang === 'en' ? 'Project Details' : 'تفاصيل المشروع'}`;
-          
-          // Set Description
-          document.getElementById('project-description').textContent = data.description;
-          
-          // Set Client
-          document.getElementById('project-client').textContent = data.client;
+        if (!project) { document.title = t.nf_title; return; }
 
-          // Set Purpose
-          document.getElementById('project-purpose').textContent = data.purpose;
+        const data = project[lang];
+        $('project-title').textContent = data.title;
+        document.title = `${data.title} | ${t.page_title}`;
+        document.querySelector('meta[name="description"]').content = data.description.slice(0, 300);
+        $('project-description').textContent = data.description;
+        $('project-client').textContent = data.client;
+        $('project-purpose').textContent = data.purpose;
+        $('project-status').textContent = data.status;
 
-          // Set Features
-          const featuresList = document.getElementById('project-features');
-          featuresList.innerHTML = '';
-          data.features.forEach(feat => {
-            const item = document.createElement('div');
-            item.className = 'feature-item';
-            item.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${feat}</span>`;
-            featuresList.appendChild(item);
-          });
-          
-          // Set Status
-          document.getElementById('project-status').textContent = data.status;
-        }
+        const parts = [['problem', 'fa-circle-question'], ['challenges', 'fa-code-branch'], ['results', 'fa-flag-checkered']]
+          .filter(([key]) => data[key] && !(key === 'results' && hiddenResults.includes(projectId)));
+        $('case-study').innerHTML = parts.map(([key, icon]) => `
+          <section class="case-block ${key}">
+            <h2><i class="fa-solid ${icon}"></i> ${t['label_' + key]}</h2>
+            <p>${data[key]}</p>
+          </section>`).join('');
+
+        $('project-features').innerHTML = data.features
+          .map((f) => `<div class="feature-item"><i class="fa-solid fa-circle-check"></i> <span>${f}</span></div>`).join('');
+
+        $('project-ask').href = `https://wa.me/201035748525?text=${encodeURIComponent(t.ask_msg + data.title)}`;
+        $('open-lightbox').setAttribute('aria-label', t.zoom);
+        document.querySelector('.lb-close').setAttribute('aria-label', t.close);
+        document.querySelectorAll('.gal-nav').forEach((b) => b.setAttribute('aria-label', b.dataset.step === '1' ? t.next_image : t.prev_image));
+        document.querySelectorAll('.thumbnail-btn').forEach((b, i) => b.setAttribute('aria-label', `${t.shot} ${i + 1}`));
+        renderPager();
+        showImage(current);
       };
 
-      // Populate Project Data once on load (non-lingual metadata)
       if (project) {
-        // Set live site link
-        if (project.liveUrl) {
-          const liveItem = document.createElement('div');
-          liveItem.className = 'meta-item';
-          liveItem.innerHTML = `<span class="meta-label">Live Site · الموقع المباشر</span><a class="meta-value" style="color: var(--accent-secondary);" href="${project.liveUrl}" target="_blank" rel="noopener">${project.liveUrl.replace('https://', '')} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`;
-          document.getElementById('project-status').parentElement.after(liveItem);
-        }
+        document.head.insertAdjacentHTML('beforeend', `<link rel="canonical" href="https://gebaby-rgb.github.io/project.html?id=${projectId}">`);
+        if (project.liveUrl) { $('project-live').href = project.liveUrl; $('project-live').hidden = false; }
 
-        // Set code link
-        const codeBtn = document.getElementById('project-code-btn');
-        if (codeBtn) {
-          codeBtn.setAttribute('href', project.codeLink);
-        }
-        
-        // Set Tech Tags
-        const techWrapper = document.getElementById('project-tech');
-        techWrapper.innerHTML = '';
-        project.tech.forEach(t => {
-          const tag = document.createElement('span');
-          tag.className = 'project-tag';
-          tag.textContent = t;
-          techWrapper.appendChild(tag);
+        $('project-tech').innerHTML = project.tech.map((t) => `<span class="project-tag">${t}</span>`).join('');
+
+        images.forEach((src, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'thumbnail-btn';
+          const img = document.createElement('img');
+          img.className = 'thumbnail-img'; img.alt = ''; img.loading = 'lazy';
+          setImage(img, src, 'thumb');
+          btn.append(img);
+          btn.addEventListener('click', () => showImage(i));
+          $('thumbnails-wrapper').append(btn);
         });
-        
-        // Set Images & Gallery
-        const mainImage = document.getElementById('main-screenshot');
-        const thumbnailsWrapper = document.getElementById('thumbnails-wrapper');
-        thumbnailsWrapper.innerHTML = '';
-        
-        if (project.images && project.images.length > 0) {
-          // Set initial main image
-          mainImage.setAttribute('src', project.images[0]);
-          
-          // Create thumbnails
-          project.images.forEach((img, index) => {
-            const btn = document.createElement('button');
-            btn.className = `thumbnail-btn ${index === 0 ? 'active' : ''}`;
-            btn.innerHTML = `<img src="${img}" alt="Thumbnail preview" class="thumbnail-img">`;
-            btn.addEventListener('click', () => {
-              // Set main image source
-              mainImage.setAttribute('src', img);
-              // Toggle active class
-              document.querySelectorAll('.thumbnail-btn').forEach(b => b.classList.remove('active'));
-              btn.classList.add('active');
-            });
-            thumbnailsWrapper.appendChild(btn);
+        document.querySelector('.gallery-container').classList.toggle('single', images.length < 2);
+
+        // Gallery: arrows follow the reading direction, so "next" is on the left in Arabic.
+        const step = (n) => showImage(current + n);
+        document.querySelectorAll('.gal-nav').forEach((b) => b.addEventListener('click', () => step(+b.dataset.step)));
+        $('open-lightbox').addEventListener('click', () => { lightbox.showModal(); showImage(current); });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target.closest('.lb-close')) lightbox.close(); });
+        lightbox.addEventListener('keydown', (e) => {
+          const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === forward ? 1 : -1); }
+        });
+        [lightbox, document.querySelector('.main-image-wrapper')].forEach((area) => {
+          let x = null;
+          area.addEventListener('touchstart', (e) => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+          area.addEventListener('touchend', (e) => {
+            if (x === null || images.length < 2) return;
+            const moved = e.changedTouches[0].clientX - x;
+            const rtl = document.documentElement.dir === 'rtl';
+            if (Math.abs(moved) > 45) step((moved < 0) !== rtl ? 1 : -1);
           });
-        }
-      }
-
-      if (langSwitcher) {
-        langSwitcher.addEventListener('click', () => {
-          const nextLang = currentLang === 'en' ? 'ar' : 'en';
-          setLanguage(nextLang);
         });
+      } else {
+        $('project-view').hidden = true;
+        $('not-found').hidden = false;
+        document.querySelector('meta[name="description"]').insertAdjacentHTML('afterend', '<meta name="robots" content="noindex">');
       }
 
-      // Initialize Language on load
+      document.querySelector('.lang-switcher').addEventListener('click', () => setLanguage(currentLang === 'en' ? 'ar' : 'en'));
       setLanguage(currentLang);
     });
   </script>

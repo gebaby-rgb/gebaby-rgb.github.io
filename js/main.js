@@ -5,14 +5,15 @@
 
 const translations = {
   en: {
+    skip: "Skip to projects", search_ph: "Search by name or technology", no_results: "No projects match your search.",
     nav_home: "Home", nav_about: "About", nav_services: "Services", nav_skills: "Skills", nav_projects: "Projects", nav_contact: "Contact", nav_talk: "Let's Talk",
     hero_status: "Available for full-time roles & freelance projects",
     hero_hi: "Hi, I'm", hero_name: "Ibrahem Osama",
     hero_role_prefix: "Software Engineer building",
-    hero_desc: "I design and ship <strong>production software end-to-end</strong> — full-stack web platforms, cloud backends and offline-first desktop systems — with TypeScript, React, Rust, SQL and serverless infrastructure. 17 projects delivered, including my graduation project.",
+    hero_desc: "I design and ship <strong>production software end-to-end</strong> — full-stack web platforms, cloud backends and offline-first desktop systems — with TypeScript, React, Rust, SQL and serverless infrastructure. 18 projects built, including my graduation project.",
     hero_btn_projects: "View Projects", hero_btn_cv: "Resume / CV", hero_cv_download: "Download CV (PDF)",
     hero_find: "Find me on", hero_badge_t: "B.Sc. IT · 2026", hero_badge_s: "Very Good grade",
-    stat_projects: "Projects designed & shipped", stat_desktop: "Desktop ERP & POS systems", stat_web: "Web & cloud platforms", stat_langs: "Languages in every product (AR / EN)",
+    stat_projects: "Projects designed & built", stat_desktop: "Desktop ERP & POS systems", stat_web: "Web & cloud platforms", stat_langs: "Interface languages I design for (AR / EN)",
     about_eyebrow: "About me",
     about_title: "An engineer who owns the <em>whole product</em>",
     about_lead: "I'm a Software Engineer from Egypt who turns messy, real-world business operations into fast, reliable software that people actually use every day.",
@@ -35,8 +36,8 @@ const translations = {
     skills_eyebrow: "Toolbox", skills_title: "Skills & <em>technologies</em>", skills_subtitle: "The languages, frameworks and tools I use to ship production software.",
     sk_lang: "Languages", sk_front: "Frontend", sk_back: "Backend & Cloud", sk_db: "Databases", sk_desk: "Desktop & Mobile", sk_tools: "Engineering practice",
     skills_legend: "Highlighted = used in production daily",
-    projects_eyebrow: "Selected work", projects_title: "Projects I've <em>shipped</em>",
-    projects_subtitle: "Real systems built for real clients. Open any project for screenshots, the problem, technical decisions and results.",
+    projects_eyebrow: "Selected work", projects_title: "Projects I've <em>built</em>",
+    projects_subtitle: "Client systems, products and my graduation project. Open any project for screenshots, the problem, technical decisions and results.",
     filter_all: "All", filter_web: "Web & Cloud", filter_desktop: "Desktop",
     badge_web: "Web & Cloud", badge_desktop: "Desktop", badge_new: "New", badge_mobile: "Mobile & IoT", badge_grad: "Graduation Project", filter_mobile: "Mobile & IoT", case_study: "View case study",
     video_eyebrow: "Demo reel", video_title: "See the systems <em>in action</em>",
@@ -50,14 +51,15 @@ const translations = {
     roles: ["desktop ERP systems.", "full-stack web platforms.", "cloud backends with SQL.", "interactive websites."]
   },
   ar: {
+    skip: "انتقل إلى المشاريع", search_ph: "ابحث بالاسم أو التقنية", no_results: "لا توجد مشاريع مطابقة لبحثك.",
     nav_home: "الرئيسية", nav_about: "عني", nav_services: "خدماتي", nav_skills: "المهارات", nav_projects: "المشاريع", nav_contact: "تواصل", nav_talk: "تواصل معي",
     hero_status: "متاح لوظائف بدوام كامل ومشاريع حرة",
     hero_hi: "مرحباً، أنا", hero_name: "إبراهيم أسامة",
     hero_role_prefix: "مهندس برمجيات أبني",
-    hero_desc: "أصمم وأطلق <strong>برمجيات إنتاجية من البداية للنهاية</strong> — منصات ويب متكاملة، وأنظمة سحابية، وتطبيقات سطح مكتب تعمل بدون إنترنت — باستخدام TypeScript و React و Rust و SQL والبنية السحابية. سلّمت 17 مشروعاً منها مشروع التخرج.",
+    hero_desc: "أصمم وأطلق <strong>برمجيات إنتاجية من البداية للنهاية</strong> — منصات ويب متكاملة، وأنظمة سحابية، وتطبيقات سطح مكتب تعمل بدون إنترنت — باستخدام TypeScript و React و Rust و SQL والبنية السحابية. بنيت 18 مشروعاً منها مشروع التخرج.",
     hero_btn_projects: "شاهد المشاريع", hero_btn_cv: "السيرة الذاتية", hero_cv_download: "تحميل السيرة الذاتية (PDF)",
     hero_find: "تابعني على", hero_badge_t: "بكالوريوس IT · 2026", hero_badge_s: "بتقدير جيد جداً",
-    stat_projects: "مشروعاً تم تصميمها وتسليمها", stat_desktop: "أنظمة ERP ونقاط بيع مكتبية", stat_web: "منصات ويب وسحابية", stat_langs: "لغتان في كل منتج (عربي / إنجليزي)",
+    stat_projects: "مشروعاً صممتها وبنيتها", stat_desktop: "أنظمة ERP ونقاط بيع مكتبية", stat_web: "منصات ويب وسحابية", stat_langs: "لغتا الواجهات التي أصممها (عربي / إنجليزي)",
     about_eyebrow: "نبذة عني",
     about_title: "مهندس يتحمل مسؤولية <em>المنتج بالكامل</em>",
     about_lead: "أنا مهندس برمجيات من مصر، أحوّل عمليات الأعمال الحقيقية المعقدة إلى برمجيات سريعة وموثوقة يستخدمها الناس يومياً.",
@@ -80,8 +82,8 @@ const translations = {
     skills_eyebrow: "الأدوات", skills_title: "المهارات و<em>التقنيات</em>", skills_subtitle: "اللغات والأطر والأدوات التي أستخدمها لإطلاق برمجيات إنتاجية.",
     sk_lang: "لغات البرمجة", sk_front: "الواجهات الأمامية", sk_back: "الخوادم والسحابة", sk_db: "قواعد البيانات", sk_desk: "سطح المكتب والموبايل", sk_tools: "ممارسات هندسية",
     skills_legend: "المميز = أستخدمه يومياً في الإنتاج",
-    projects_eyebrow: "أعمال مختارة", projects_title: "مشاريع <em>تم تسليمها</em>",
-    projects_subtitle: "أنظمة حقيقية لعملاء حقيقيين. افتح أي مشروع لترى الصور والمشكلة والقرارات التقنية والنتائج.",
+    projects_eyebrow: "أعمال مختارة", projects_title: "مشاريع <em>بنيتها</em>",
+    projects_subtitle: "أنظمة لعملاء ومنتجات ومشروع التخرج. افتح أي مشروع لترى الصور والمشكلة والقرارات التقنية والنتائج.",
     filter_all: "الكل", filter_web: "ويب وسحابة", filter_desktop: "سطح المكتب",
     badge_web: "ويب وسحابة", badge_desktop: "سطح المكتب", badge_new: "جديد", badge_mobile: "موبايل و IoT", badge_grad: "مشروع التخرج", filter_mobile: "موبايل و IoT", case_study: "عرض تفاصيل المشروع",
     video_eyebrow: "فيديو العرض", video_title: "شاهد الأنظمة <em>أثناء العمل</em>",
@@ -98,11 +100,15 @@ const translations = {
 
 /* ---------- Projects (order = display order) ---------- */
 const projects = [
+  { id: "caffe-accounting", cat: "desktop", featured: true, isNew: true, img: "assets/images/caffe/0.jpg", media: 10,
+    tags: ["Rust", "Tauri v2", "SQLCipher", "React", "TypeScript"],
+    en: ["Caffe Accounting — Café ERP, POS & Accounting", "Fully offline café system where every sale, purchase, shift and payroll run posts to one double-entry ledger: touch POS, tables, recipes and stock costing, seven roles, financial statements and an encrypted database, backed by 197 Rust tests."],
+    ar: ["Caffe Accounting — نظام كافيه متكامل", "نظام كافيه يعمل بالكامل بدون إنترنت، وكل بيع وشراء ووردية ومرتب يُرحّل إلى دفتر قيود مزدوجة واحد: نقطة بيع باللمس، وترابيزات، ووصفات وتكلفة، وسبعة أدوار، وقوائم مالية، وقاعدة بيانات مشفّرة، مع 197 اختبار Rust."] },
   { id: "smart-irrigation", cat: "mobile", featured: true, grad: true, img: "assets/images/smart-irrigation/0.jpg", media: 8,
     tags: ["Flutter", "Dart", "Firebase", "IoT", "MVVM"],
     en: ["Graduation Project — Smart Farming & Irrigation System", "IoT smart-farming system: field sensors stream soil moisture, humidity, temperature, pH and light to Firebase, and a bilingual Flutter app shows a live dashboard, history charts, a 7-day weather forecast, alerts and pump status."],
     ar: ["مشروع التخرج — نظام الزراعة والري الذكي", "نظام زراعة ذكية بإنترنت الأشياء: حساسات الحقل ترسل رطوبة التربة والحرارة والـ pH والإضاءة إلى Firebase، وتطبيق Flutter ثنائي اللغة يعرض لوحة لحظية ورسوم السجل وتوقعات الطقس لسبعة أيام والتنبيهات وحالة المضخة."] },
-  { id: "elhamd-store", cat: "desktop", featured: true, isNew: true, img: "assets/images/elhamd/5.jpg", media: 8,
+  { id: "elhamd-store", cat: "desktop", img: "assets/images/elhamd/5.jpg", media: 8,
     tags: ["Tauri v2", "Rust", "SQLite", "React", "TypeScript"],
     en: ["El Hamd Store — Mobile Shop ERP & POS", "Fully offline desktop ERP for a mobile-phone and repair shop: POS with QR invoices, IMEI-serialized inventory, repair Kanban, shifts & treasury, installments, suppliers and a profit dashboard — Rust + embedded SQLite in one installer."],
     ar: ["محل الحمد — نظام ERP ونقطة بيع لمحلات الموبايلات", "نظام مكتبي يعمل بدون إنترنت لمحل موبايلات ومركز صيانة: نقطة بيع بفواتير QR، ومخزون مسلسل بـ IMEI، ومركز صيانة، وورديات وخزينة، وأقساط وموردين ولوحة أرباح — Rust وSQLite مدمجة في ملف تثبيت واحد."] },
@@ -178,7 +184,7 @@ function renderProjects(lang) {
     const [title, desc] = p[lang];
     const icon = { desktop: "fa-desktop", web: "fa-cloud", mobile: "fa-mobile-screen" }[p.cat];
     return `
-      <article class="project-card glass-card spotlight reveal${p.featured ? " featured" : ""}" data-category="${p.cat}" style="--d:${(i % 3) * 0.07}s">
+      <article class="project-card glass-card spotlight reveal${p.featured ? " featured" : ""}" data-category="${p.cat}" data-id="${p.id}" style="--d:${(i % 3) * 0.07}s">
         <a class="project-card-link" href="project.html?id=${p.id}" aria-label="${esc(title)}"></a>
         <div class="project-img-wrapper">
           <div class="project-badges">
@@ -189,7 +195,7 @@ function renderProjects(lang) {
               <span class="media-badge"><i class="fa-solid fa-images"></i> ${p.media}</span>
             </span>
           </div>
-          <img src="${encodeURI(p.img)}" alt="${esc(title)}" class="project-img" loading="lazy">
+          <img src="${encodeURI(p.img.endsWith(".svg") ? p.img : p.img.replace("assets/images/", "assets/images/web/card/") + ".webp")}" data-full="${encodeURI(p.img)}" alt="${esc(title)}" class="project-img" loading="lazy">
         </div>
         <div class="project-body">
           <div class="project-tags">${p.tags.map((tg) => `<span class="project-tag">${esc(tg)}</span>`).join("")}</div>
@@ -199,6 +205,8 @@ function renderProjects(lang) {
         </div>
       </article>`;
   }).join("");
+  // Fall back to the original when tools/build-images.py has not run for an image.
+  grid.querySelectorAll(".project-img").forEach((img) => img.addEventListener("error", () => { img.src = img.dataset.full; }, { once: true }));
 
   ["all", "web", "desktop", "mobile"].forEach((f) => {
     const el = document.querySelector(`[data-count-for="${f}"]`);
@@ -234,6 +242,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Filters ---------- */
   let activeFilter = "all";
+  const searchEl = document.getElementById("project-search");
+  const emptyEl = document.getElementById("projects-empty");
+  // Same letter, different spelling: أ/إ/آ → ا, ة → ه, ى → ي, and no diacritics.
+  const plain = (s) => s.toLowerCase().replace(/[\u064B-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+  const haystack = new Map(projects.map((p) => [p.id, plain([p.id, ...p.tags, ...p.en, ...p.ar].join(" "))]));
   const indicator = document.querySelector(".filter-indicator");
   const moveIndicator = () => {
     const btn = document.querySelector(".filter-btn.active");
@@ -242,21 +255,26 @@ document.addEventListener("DOMContentLoaded", () => {
     indicator.style.width = `${btn.offsetWidth}px`;
   };
   const applyFilter = () => {
+    const words = plain(searchEl.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
     document.querySelectorAll(".project-card").forEach((card) => {
-      const show = activeFilter === "all" || card.dataset.category === activeFilter;
+      const text = haystack.get(card.dataset.id);
+      const show = (activeFilter === "all" || card.dataset.category === activeFilter) && words.every((w) => text.includes(w));
+      if (show) shown++;
       card.classList.toggle("is-hidden", !show);
       if (show) card.classList.add("active");
     });
+    emptyEl.hidden = shown > 0;
   };
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".filter-btn").forEach((b) => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
       activeFilter = btn.dataset.filter;
       moveIndicator();
       applyFilter();
     });
   });
+  searchEl.addEventListener("input", applyFilter);
   window.addEventListener("resize", moveIndicator);
 
   /* ---------- Typed role ---------- */
@@ -292,6 +310,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const v = dict[el.dataset.i18n];
       if (typeof v === "string") el.innerHTML = v;
     });
+    const search = document.getElementById("project-search");
+    search.placeholder = dict.search_ph;
+    search.setAttribute("aria-label", dict.search_ph);
+    document.getElementById("projects-empty").textContent = dict.no_results;
     const cvBtn = document.getElementById("cv-download-btn");
     if (cvBtn) { cvBtn.title = dict.hero_cv_download; cvBtn.setAttribute("aria-label", dict.hero_cv_download); }
     renderProjects(lang);
@@ -303,6 +325,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   document.querySelector(".lang-switcher")?.addEventListener("click", () => setLanguage(currentLang === "en" ? "ar" : "en"));
   setLanguage(currentLang);
+
+  // A second copy of the technology strip makes its loop seamless.
+  const track = document.querySelector(".marquee-track");
+  [...track.children].forEach((item) => { const copy = item.cloneNode(true); copy.setAttribute("aria-hidden", "true"); track.append(copy); });
 
   /* ---------- Header, progress, active link ---------- */
   const header = document.querySelector("header");
