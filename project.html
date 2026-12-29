@@ -449,6 +449,64 @@
   <script>
     // Bilingual Database of Projects
     const projectsData = {
+      "gebaby-learn": {
+        en: {
+          title: "Gebaby — Programming & AI Learning Platform for Secondary Students",
+          description: "My own live teaching platform for Egyptian secondary students learning programming and AI. Students read notes, take server-timed exams, practise freely and play coding games on their phones; parents follow their children's progress; and one dashboard runs groups, attendance, homework, grades and messages. It works in Arabic and English, in light and dark mode, and is built to run on Cloudflare's free plan.",
+          client: "Gebaby — my own teaching platform",
+          purpose: "Run a full programming course in one place, on cheap phones and weak connections, without paid services.",
+          problem: "Teaching through chat groups leaves notes, exams, homework and attendance scattered. Ready-made form exams cannot control the timer on the server, resume after a dropped connection, or show which question the class misunderstood.",
+          challenges: "One Cloudflare Worker serves the Preact app and a Hono API over D1. Exam deadlines live on the server, so closing the page or changing the phone's clock gains no time, and a student resumes with the same question order. Uploaded HTML lessons run on a separate sandboxed origin that cannot reach the platform's cookies or API. Files sit in private R2 storage behind signed links that expire. Every request stays inside the free plan's limits of 50 queries and 100 parameters, and the tests enforce those limits.",
+          results: "Live and in use. The landing page scored 98 in Lighthouse for performance on a simulated slow 4G phone, median login CPU time fell from 54 ms to 8 ms, and 81 automated tests cover access, exams, scale and games.",
+          features: [
+            "Exams with a server timer, autosave, resume after disconnection, and automatic submission",
+            "Live exam monitor: who is taking it, time left, and how often each student left the page",
+            "Question analysis: success rate, most common wrong answer, and discrimination index",
+            "Bank of 680 questions with five types, including fill the blank, find the bug and predict the output",
+            "Free practice with instant explanations, and four coding games with levels and a leaderboard",
+            "Homework, a weighted gradebook, and attendance by a QR code that changes every 30 seconds",
+            "Parent accounts, weekly reports, and ready-to-send WhatsApp messages",
+            "Certificates that anyone can verify by code, web push notifications, and an installable PWA",
+            "Assistants with limited permissions, audit log, recycle bin, and nightly backups"
+          ],
+          status: "Live and in use"
+        },
+        ar: {
+          title: "منصة Gebaby — تعليم البرمجة والذكاء الاصطناعي لطلاب الثانوية",
+          description: "منصتي التعليمية الخاصة، تعمل فعليًا لتعليم البرمجة والذكاء الاصطناعي لطلاب الثانوية في مصر. الطالب يقرأ المذكرات ويمتحن بمؤقت على السيرفر ويتدرب ويلعب ألعابًا برمجية من هاتفه، وولي الأمر يتابع مستوى ابنه، ولوحة تحكم واحدة تدير المجموعات والحضور والواجبات والدرجات والرسائل. تعمل بالعربية والإنجليزية وبالوضعين الفاتح والداكن، ومصممة للعمل على خطة Cloudflare المجانية.",
+          client: "Gebaby — منصتي التعليمية الخاصة",
+          purpose: "إدارة كورس برمجة كامل من مكان واحد، على هواتف بسيطة واتصال ضعيف، وبدون خدمات مدفوعة.",
+          problem: "التدريس عبر جروبات المحادثة يشتت المذكرات والامتحانات والواجبات والحضور. ونماذج الامتحانات الجاهزة لا تضبط الوقت من السيرفر، ولا تكمل بعد انقطاع الاتصال، ولا تبيّن السؤال الذي لم يفهمه الطلاب.",
+          challenges: "Worker واحد على Cloudflare يقدم واجهة Preact وAPI بـ Hono فوق قاعدة D1. موعد نهاية الامتحان محفوظ على السيرفر، فإغلاق الصفحة أو تغيير ساعة الهاتف لا يزيد الوقت، ويكمل الطالب بنفس ترتيب الأسئلة. دروس HTML المرفوعة تعمل على نطاق منفصل ومعزول لا يصل إلى الكوكيز أو الـ API. الملفات في تخزين R2 خاص بروابط موقّعة تنتهي صلاحيتها. وكل طلب يلتزم بحدود الخطة المجانية، 50 استعلامًا و100 متغير، والاختبارات تفرض هذه الحدود.",
+          results: "المنصة منشورة وتُستخدم فعليًا. سجلت الصفحة الرئيسية 98 في أداء Lighthouse على محاكاة هاتف باتصال 4G بطيء، وانخفض وسيط وقت المعالج لتسجيل الدخول من 54 إلى 8 مللي ثانية، ومعها 81 اختبارًا آليًا للصلاحيات والامتحانات والأحمال والألعاب.",
+          features: [
+            "امتحانات بمؤقت على السيرفر، وحفظ تلقائي، واستكمال بعد انقطاع الاتصال، وتسليم تلقائي",
+            "متابعة حية للامتحان: من يمتحن الآن، والوقت المتبقي، وعدد مرات ترك الصفحة",
+            "تحليل الأسئلة: نسبة الصواب، وأكثر إجابة خاطئة، ومعامل التمييز",
+            "بنك من 680 سؤالًا بخمسة أنواع، منها أكمل الفراغ واكتشف الخطأ وما الناتج",
+            "تدريب حر بشرح فوري، وأربع ألعاب برمجية بمستويات ولوحة نتائج",
+            "واجبات، وكشف درجات بأوزان، وحضور بكود QR يتغير كل 30 ثانية",
+            "حسابات لأولياء الأمور، وتقارير أسبوعية، ورسائل واتساب جاهزة للإرسال",
+            "شهادات يمكن لأي شخص التحقق منها بالكود، وإشعارات للهاتف، وتطبيق PWA قابل للتثبيت",
+            "مساعدون بصلاحيات محددة، وسجل تدقيق، وسلة محذوفات، ونسخة احتياطية كل ليلة"
+          ],
+          status: "منشورة وتُستخدم فعليًا"
+        },
+        liveUrl: "https://gebaby-platform.gebaby.workers.dev/",
+        tech: ["TypeScript", "Preact", "Hono", "Cloudflare Workers", "D1 (SQLite)", "R2", "Zod", "Web Push", "PWA", "Vitest", "Playwright"],
+        images: [
+          "assets/images/gebaby-learn/0.jpg",
+          "assets/images/gebaby-learn/1.jpg",
+          "assets/images/gebaby-learn/2.jpg",
+          "assets/images/gebaby-learn/3.jpg",
+          "assets/images/gebaby-learn/4.jpg",
+          "assets/images/gebaby-learn/5.jpg",
+          "assets/images/gebaby-learn/6.jpg",
+          "assets/images/gebaby-learn/7.jpg",
+          "assets/images/gebaby-learn/8.jpg",
+          "assets/images/gebaby-learn/9.jpg"
+        ]
+      },
       "caffe-accounting": {
         en: {
           title: "Caffe Accounting — Offline Café ERP, POS & Double-Entry Accounting",
@@ -1455,7 +1513,7 @@
 
       const renderPager = () => {
         // Same order as the cards on the home page.
-        const ids = ['caffe-accounting', 'smart-irrigation', 'elhamd-store', 'osama-group-site', 'aa-vision', 'gebaby-v2', 'mastoor', 'aura-academy', 'agency-erp', 'gebaby-platform', 'novera-clean', 'exam-platform', 'vodafone', 'printing', 'jacket', 'gbb', 'jacket-v1', 'oxygen'];
+        const ids = ['caffe-accounting', 'gebaby-learn', 'smart-irrigation', 'elhamd-store', 'osama-group-site', 'aa-vision', 'gebaby-v2', 'mastoor', 'aura-academy', 'agency-erp', 'gebaby-platform', 'novera-clean', 'exam-platform', 'vodafone', 'printing', 'jacket', 'gbb', 'jacket-v1', 'oxygen'];
         const at = ids.indexOf(projectId);
         const t = pageTranslations[currentLang];
         $('project-pager').setAttribute('aria-label', t.pager);
