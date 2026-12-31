@@ -10,7 +10,7 @@ const translations = {
     hero_status: "Available for full-time roles & freelance projects",
     hero_hi: "Hi, I'm", hero_name: "Ibrahem Osama",
     hero_role_prefix: "Software Engineer building",
-    hero_desc: "I design and ship <strong>production software end-to-end</strong> — full-stack web platforms, cloud backends and offline-first desktop systems — with TypeScript, React, Rust, SQL and serverless infrastructure. 18 projects built, including my graduation project.",
+    hero_desc: "I design and ship <strong>production software end-to-end</strong> — full-stack web platforms, cloud backends and offline-first desktop systems — with TypeScript, React, Rust, SQL and serverless infrastructure. 19 projects built, including my graduation project.",
     hero_btn_projects: "View Projects", hero_btn_cv: "Resume / CV", hero_cv_download: "Download CV (PDF)",
     hero_find: "Find me on", hero_badge_t: "B.Sc. IT · 2026", hero_badge_s: "Very Good grade",
     stat_projects: "Projects designed & built", stat_desktop: "Desktop ERP & POS systems", stat_web: "Web & cloud platforms", stat_langs: "Interface languages I design for (AR / EN)",
@@ -56,7 +56,7 @@ const translations = {
     hero_status: "متاح لوظائف بدوام كامل ومشاريع حرة",
     hero_hi: "مرحباً، أنا", hero_name: "إبراهيم أسامة",
     hero_role_prefix: "مهندس برمجيات أبني",
-    hero_desc: "أصمم وأطلق <strong>برمجيات إنتاجية من البداية للنهاية</strong> — منصات ويب متكاملة، وأنظمة سحابية، وتطبيقات سطح مكتب تعمل بدون إنترنت — باستخدام TypeScript و React و Rust و SQL والبنية السحابية. بنيت 18 مشروعاً منها مشروع التخرج.",
+    hero_desc: "أصمم وأطلق <strong>برمجيات إنتاجية من البداية للنهاية</strong> — منصات ويب متكاملة، وأنظمة سحابية، وتطبيقات سطح مكتب تعمل بدون إنترنت — باستخدام TypeScript و React و Rust و SQL والبنية السحابية. بنيت 19 مشروعاً منها مشروع التخرج.",
     hero_btn_projects: "شاهد المشاريع", hero_btn_cv: "السيرة الذاتية", hero_cv_download: "تحميل السيرة الذاتية (PDF)",
     hero_find: "تابعني على", hero_badge_t: "بكالوريوس IT · 2026", hero_badge_s: "بتقدير جيد جداً",
     stat_projects: "مشروعاً صممتها وبنيتها", stat_desktop: "أنظمة ERP ونقاط بيع مكتبية", stat_web: "منصات ويب وسحابية", stat_langs: "لغتا الواجهات التي أصممها (عربي / إنجليزي)",
@@ -108,6 +108,10 @@ const projects = [
     tags: ["TypeScript", "Preact", "Hono", "Cloudflare Workers", "D1", "PWA"],
     en: ["Gebaby — Programming & AI Learning Platform", "My own live platform for secondary students: server-timed exams with live monitoring and question analysis, a 680-question bank, coding games, homework, QR attendance, parent accounts and verifiable certificates, built to run on Cloudflare's free plan."],
     ar: ["منصة Gebaby — تعليم البرمجة والذكاء الاصطناعي", "منصتي الخاصة المنشورة لطلاب الثانوية: امتحانات بمؤقت على السيرفر مع متابعة حية وتحليل للأسئلة، وبنك من 680 سؤالًا، وألعاب برمجية، وواجبات، وحضور بـ QR، وحسابات لأولياء الأمور، وشهادات يمكن التحقق منها، على خطة Cloudflare المجانية."] },
+  { id: "bonat-awtan", cat: "desktop", isNew: true, img: "assets/images/bonat-awtan/0.jpg", media: 7,
+    tags: ["Tauri 2", "Rust", "React", "TypeScript", "SQLite", "Cloudflare Workers"],
+    en: ["Bonat Al-Awtan — Labor Placement Accounting", "Desktop accounts for an office that places workers abroad: a file per worker, running balances for every foreign company and agent in dollars and pounds, manager approvals, Excel import, and sync between devices."],
+    ar: ["بناة الأوطان — حسابات إلحاق العمالة", "نظام حسابات لمكتب إلحاق عمالة بالخارج: ملف لكل عامل، ورصيد جارٍ لكل شركة خارجية ومندوب بالدولار والجنيه، وموافقات المدير، واستيراد Excel، ومزامنة بين الأجهزة."] },
   { id: "smart-irrigation", cat: "mobile", featured: true, grad: true, img: "assets/images/smart-irrigation/0.jpg", media: 8,
     tags: ["Flutter", "Dart", "Firebase", "IoT", "MVVM"],
     en: ["Graduation Project — Smart Farming & Irrigation System", "IoT smart-farming system: field sensors stream soil moisture, humidity, temperature, pH and light to Firebase, and a bilingual Flutter app shows a live dashboard, history charts, a 7-day weather forecast, alerts and pump status."],
@@ -216,8 +220,9 @@ function renderProjects(lang) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let currentLang = "en";
-  try { currentLang = localStorage.getItem("portfolio_lang") || "en"; } catch (e) {}
+  // Arabic is the default. Only a click on the language button is remembered.
+  let currentLang = "ar";
+  try { if (localStorage.getItem("portfolio_lang_choice") === "en") currentLang = "en"; } catch (e) {}
 
   /* ---------- Reveal on scroll ---------- */
   const revealObserver = new IntersectionObserver((entries) => {
@@ -301,11 +306,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const langText = document.querySelector(".lang-switcher span");
   const setLanguage = (lang) => {
     currentLang = lang;
-    try { localStorage.setItem("portfolio_lang", lang); } catch (e) {}
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     if (langText) langText.textContent = lang === "en" ? "العربية" : "English";
     const dict = translations[lang];
+    document.title = lang === "ar" ? "إبراهيم أسامة حسن | مهندس برمجيات" : "Ibrahem Osama Hassan | Software Engineer";
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const v = dict[el.dataset.i18n];
       if (typeof v === "string") el.innerHTML = v;
@@ -323,7 +328,10 @@ document.addEventListener("DOMContentLoaded", () => {
     startTyping();
     requestAnimationFrame(moveIndicator);
   };
-  document.querySelector(".lang-switcher")?.addEventListener("click", () => setLanguage(currentLang === "en" ? "ar" : "en"));
+  document.querySelector(".lang-switcher")?.addEventListener("click", () => {
+    setLanguage(currentLang === "en" ? "ar" : "en");
+    try { localStorage.setItem("portfolio_lang_choice", currentLang); } catch (e) {}
+  });
   setLanguage(currentLang);
 
   // A second copy of the technology strip makes its loop seamless.
