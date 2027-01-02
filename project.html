@@ -449,6 +449,61 @@
   <script>
     // Bilingual Database of Projects
     const projectsData = {
+      "aya-zain": {
+        en: {
+          title: "Aya Zain — Interactive Website for a Clothing Factory",
+          description: "An Arabic website for Aya Zain, a clothing factory in Assiut, Egypt, built around one idea: the page sews a dress as you scroll. A thread writes the brand name, a seam line turns a sketch into a pattern and then a finished gown, scissors cut the fabric open to show each product, and at the end the camera pulls back to show that the page was one dress all along.",
+          client: "Aya Zain — clothing design and manufacturing, Assiut, Egypt",
+          purpose: "Show what the factory makes and turn visitors into clear quote requests on WhatsApp.",
+          problem: "A clothing factory needs a page that buyers remember, and requests that arrive with the details needed for a price: garment type, quantity and date.",
+          challenges: "Keeping long scroll scenes smooth on phones with plain JavaScript and GSAP, and no framework. Needles speed up with the scroll, large photos are decoded ahead of time, and the quantity scene draws up to 1,000 garments on a canvas. Visitors who turn off motion on their device get a still, ordered page with the same content.",
+          results: "Live on Vercel, with the full path from the first stitch to a ready-written WhatsApp request working on desktop and mobile. The product pictures are design concepts, and the site says so.",
+          features: [
+            "Opening scene where a thread writes the brand name and the machine needle moves with the scroll",
+            "One gown in four aligned stages: sketch, pattern, sewing and finished piece",
+            "Scissors that cut the fabric open on five product lines: evening gowns, abayas, uniforms, kids' wear and hoodies",
+            "Services written on a measuring tape that runs across the screen",
+            "Quantity slider from 1 to more than 1,000 pieces that fills in the order form",
+            "Order form that checks the required fields and opens WhatsApp with the message ready",
+            "Arabic right-to-left design, a reduced-motion version, and business data for search engines"
+          ],
+          status: "Live"
+        },
+        ar: {
+          title: "آية زين — موقع تفاعلي لمصنع ملابس",
+          description: "موقع عربي لمصنع آية زين للملابس في أسيوط، مبني على فكرة واحدة: الصفحة تخيط فستانًا وأنت تنزل فيها. الخيط يكتب اسم البراند، وخط الخياطة يحوّل الرسمة إلى باترون ثم إلى فستان جاهز، والمقص يفتح القماش على كل منتج، وفي النهاية تبتعد الكاميرا ليظهر أن الصفحة كلها كانت فستانًا واحدًا.",
+          client: "آية زين — تصميم وتصنيع الملابس، أسيوط، مصر",
+          purpose: "عرض ما يصنعه المصنع، وتحويل الزائر إلى طلب سعر واضح على واتساب.",
+          problem: "يحتاج مصنع الملابس إلى صفحة يتذكرها المشتري، وإلى طلبات تصل ومعها ما يلزم للتسعير: نوع القطعة والكمية والميعاد.",
+          challenges: "الحفاظ على سلاسة مشاهد التمرير الطويلة على الموبايل باستخدام JavaScript وGSAP وبدون إطار عمل. الإبرة تسرع مع سرعة التمرير، والصور الكبيرة تُجهَّز مسبقًا، ومشهد الكمية يرسم حتى 1000 قطعة على Canvas. ومن يوقف الحركة من جهازه يرى صفحة ثابتة ومرتبة بنفس المحتوى.",
+          results: "الموقع منشور على Vercel، والمسار كامل من أول غرزة حتى رسالة واتساب الجاهزة يعمل على الكمبيوتر والموبايل. صور المنتجات تصورات تصميم، وهذا مكتوب في الموقع نفسه.",
+          features: [
+            "مشهد افتتاحي يكتب فيه الخيط اسم البراند، وتتحرك إبرة الماكينة مع التمرير",
+            "فستان واحد في أربع مراحل متطابقة: الرسمة والباترون والخياطة والقطعة الجاهزة",
+            "مقص يفتح القماش على خمسة منتجات: فساتين سهرة وعبايات ويونيفورم وملابس أطفال وهوديز",
+            "الخدمات مكتوبة على مازورة تتحرك بعرض الشاشة",
+            "مؤشر كمية من قطعة واحدة إلى أكثر من 1000 قطعة يملأ نموذج الطلب تلقائيًا",
+            "نموذج طلب يراجع الخانات المطلوبة ويفتح واتساب والرسالة مكتوبة",
+            "تصميم عربي من اليمين لليسار، ونسخة بدون حركة، وبيانات نشاط لمحركات البحث"
+          ],
+          status: "منشور"
+        },
+        liveUrl: "https://aya-zain.vercel.app/",
+        tech: ["HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "Canvas", "SVG", "RTL", "Vercel"],
+        images: [
+          "assets/images/aya-zain/0.jpg",
+          "assets/images/aya-zain/1.jpg",
+          "assets/images/aya-zain/2.jpg",
+          "assets/images/aya-zain/3.jpg",
+          "assets/images/aya-zain/4.jpg",
+          "assets/images/aya-zain/5.jpg",
+          "assets/images/aya-zain/6.jpg",
+          "assets/images/aya-zain/7.jpg",
+          "assets/images/aya-zain/8.jpg",
+          "assets/images/aya-zain/9.jpg",
+          "assets/images/aya-zain/10.jpg"
+        ]
+      },
       "bonat-awtan": {
         en: {
           title: "Bonat Al-Awtan — Accounting System for a Labor Placement Office",
@@ -1566,7 +1621,7 @@
 
       const renderPager = () => {
         // Same order as the cards on the home page.
-        const ids = ['caffe-accounting', 'gebaby-learn', 'bonat-awtan', 'smart-irrigation', 'elhamd-store', 'osama-group-site', 'aa-vision', 'gebaby-v2', 'mastoor', 'aura-academy', 'agency-erp', 'novera-clean', 'exam-platform', 'vodafone', 'printing', 'jacket', 'gbb', 'jacket-v1', 'oxygen'];
+        const ids = ['caffe-accounting', 'gebaby-learn', 'aya-zain', 'bonat-awtan', 'smart-irrigation', 'elhamd-store', 'osama-group-site', 'aa-vision', 'gebaby-v2', 'mastoor', 'aura-academy', 'agency-erp', 'novera-clean', 'exam-platform', 'vodafone', 'printing', 'jacket', 'gbb', 'jacket-v1', 'oxygen'];
         const at = ids.indexOf(projectId);
         const t = pageTranslations[currentLang];
         $('project-pager').setAttribute('aria-label', t.pager);
